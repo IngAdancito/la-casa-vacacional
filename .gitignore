@@ -1,0 +1,12 @@
+# Django basura
+*.pyc
+__pycache__/
+db.sqlite3
+media/
+
+# Entorno virtual
+venv/
+env/
+
+# Configuración de VS Code
+.vscode/

@@ -1,0 +1,285 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva Mi Casa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+
+    <link rel="stylesheet" href="{% static 'mi_app/css/styles.css' %}">  
+
+    <script src="{% static 'mi_app/js/simulador.js' %}"></script>
+    <script src="{% static 'mi_app/js/calendario.js' %}"></script>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> 
+    
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <header class="hero border-bottom">
+        <div class="container">
+            <h1>Bienvenido a {{ casa.nombre }}</h1>
+            <p class="lead">{{ casa.descripcion|truncatewords:30 }}</p>
+            <a href="https://wa.me/{{ casa.whatsapp_contacto }}" class="btn btn-success btn-lg">Contactar por WhatsApp</a>
+        </div>
+    </header>
+
+    <div class="container my-5 text-center">
+        <h3 class="mb-5">Galería de Experiencias</h3>
+        
+        <div class="galeria-3d-wrapper">
+            <div class="carousel-3d" id="mainCarousel">
+                
+                {% for v in videos %}
+                    <div class="carousel-3d-item">
+                        <video autoplay muted loop playsinline>
+                            <source src="{{ v.archivo_video.url }}" type="video/mp4">
+                        </video>
+                    </div>
+                {% endfor %}
+
+                {% for f in fotos %}
+                    <div class="carousel-3d-item">
+                        <img src="{{ f.archivo_foto.url }}" alt="Galería">
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Ideal para tus Eventos</h2>
+        <div class="row">
+            {% for evento in eventos %}
+            <div class="col-md-4 mb-4">
+                <div class="card event-card-video shadow-lg">
+                    
+                    {% if evento.video_portada %}
+                        <video autoplay muted loop playsinline class="video-bg">
+                            <source src="{{ evento.video_portada.url }}" type="video/mp4">
+                        </video>
+                    {% else %}
+                        <div class="video-bg bg-dark"></div>
+                    {% endif %}
+
+                    <div class="overlay-dark"></div>
+
+                    <div class="card-content-video">
+                        <h3 class="fw-bold text-uppercase mb-2">{{ evento.nombre }}</h3>
+                        <p class="small mb-4">{{ evento.descripcion }}</p>
+                        <div class="mt-auto">
+                            <span class="badge bg-warning text-dark fs-6">Desde ${{ evento.precio_base_evento }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+
+        <hr>
+
+    <div class="container my-5">
+        <h3 class="mb-4">Lo que este lugar ofrece</h3>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-bed fs-4 me-3 text-secondary"></i>
+                    <span>3 Habitaciones (incluye 1 matrimonial)</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-restroom fs-4 me-3 text-secondary"></i>
+                    <span>3 Baños completos</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-person-swimming fs-4 me-3 text-secondary"></i>
+                    <span>Piscina privada</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-fire-burner fs-4 me-3 text-secondary"></i>
+                    <span>Área de parrillada</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-car fs-4 me-3 text-secondary"></i>
+                    <span>Estacionamiento (5 vehículos)</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-couch fs-4 me-3 text-secondary"></i>
+                    <span>Sala de estar espaciosa</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-snowflake fs-4 me-3 text-secondary"></i>
+                    <span>Aire acondicionado</span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-kitchen-set fs-4 me-3 text-secondary"></i>
+                    <span>Cocina equipada</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-refrigerator fs-4 me-3 text-secondary"></i>
+                    <span>Nevera / Refrigerador</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-microchip fs-4 me-3 text-secondary"></i>
+                    <span>Microondas</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-tv fs-4 me-3 text-secondary"></i>
+                    <span>Televisión</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-wifi fs-4 me-3 text-secondary"></i>
+                    <span>Wifi de alta velocidad</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fa-solid fa-paw fs-4 me-3 text-secondary"></i>
+                    <span>Se permiten mascotas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5 p-4 border rounded shadow bg-white">
+        <h3 class="mb-4 text-center">Simulador de Presupuesto Dinámico</h3>
+        
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">¿Qué evento planeas?</label>
+                <select id="tipoEvento" class="form-select" onchange="actualizarInterfaz()">
+                    {% for evento in eventos %}
+                    <option value="{{ evento.id }}" 
+                            data-persona="{{ evento.precio_por_persona }}"
+                            data-hora="{{ evento.precio_por_hora }}"
+                            data-fijo="{{ evento.precio_fijo_dia }}"
+                            data-es-horas="{{ evento.es_por_horas|yesno:'true,false' }}">
+                        {{ evento.nombre }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label fw-bold">N° de Personas:</label>
+                <input type="number" id="numPersonas" class="form-control" value="1" min="1" oninput="calcularTotal()">
+            </div>
+
+            <div class="col-md-4">
+                <label id="labelTiempo" class="form-label fw-bold">N° de Noches:</label>
+                <input type="number" id="cantidadTiempo" class="form-control" value="1" min="1" oninput="calcularTotal()">
+            </div>
+
+            <div class="col-md-12">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="esFeriado" onchange="calcularTotal()">
+                    <label class="form-check-label" for="esFeriado">¿Es Feriado o Temporada Alta? (+25% de recargo)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 p-3 bg-dark text-white rounded text-center">
+            <h4>Total Estimado: <span class="text-warning">$<span id="resultadoTotal">0</span></span></h4>
+            <button onclick="enviarWhatsApp()" class="btn btn-success btn-lg mt-3">
+                <i class="fab fa-whatsapp"></i> Reservar esta fecha ahora
+            </button>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h3 class="text-center mb-4">Disponibilidad de la Casa</h3>
+        <div id='calendar' class="p-3 bg-white shadow rounded"></div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+const WHATSAPP_CASA = "{{ casa.whatsapp_contacto }}";
+
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar'); 
+
+    // Usamos una lista limpia. Fíjate que quité la coma interna 
+    // y dejé el if not forloop.last para que sea una lista perfecta.
+    var datosCalendario = [
+        {% for r in reservas %}
+        {
+          "title": "OCUPADO",
+          "start": "{{ r.fecha_inicio|date:'Y-m-d' }}",
+          "end": "{{ r.fecha_fin|date:'Y-m-d' }}",
+          "color": "#ff4444",
+          "display": "block"
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    // Ajustamos 'end' para que FullCalendar lo trate como INCLUSIVE (FullCalendar usa end exclusivo)
+    datosCalendario = datosCalendario.map(function(ev){
+        if (ev.end) {
+            var d = new Date(ev.end);
+            d.setDate(d.getDate() + 1);
+            ev.end = d.toISOString().slice(0,10);
+            ev.allDay = true;
+        }
+        return ev;
+    });
+
+    // Log para depuración (Presiona F12 en el navegador para ver si llegan datos)
+    console.log("Datos cargados desde Django (ajustados):", datosCalendario);
+
+    if (typeof renderizarCalendario === "function") {
+        renderizarCalendario(datosCalendario);
+    } else {
+        console.error("La función renderizarCalendario no se encontró. Revisa la carga de calendario.js");
+    }
+
+    if (typeof actualizarInterfaz === "function") {
+        actualizarInterfaz();
+    }
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.getElementById('mainCarousel');
+    const items = carousel.querySelectorAll('.carousel-3d-item');
+    const totalItems = items.length;
+    
+    if (totalItems > 0) {
+        const angleStep = 360 / totalItems;
+        // El radio ajusta qué tan abierto es el círculo. 
+        // 400 es ideal para que no se vean gigantes.
+        const radius = Math.max(300, totalItems * 40); 
+
+        items.forEach((item, index) => {
+            const angle = angleStep * index;
+            // Posicionamiento matemático en el espacio 3D
+            item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+        });
+    }
+});
+</script>
+
+</body>
+</html>
